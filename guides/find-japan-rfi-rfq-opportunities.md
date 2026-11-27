@@ -6,23 +6,23 @@ This guide covers a small source-linked feed: selected Forestry Agency quotation
 
 For a focused winter-service workflow, start with [How to find Hokkaido snow-removal RFQs](hokkaido-snow-removal-rfq.md). It explains the literal Japanese filters, notice/lot distinction and the human review after extraction.
 
-## Inspect three real examples without an account
+## Inspect four real RFQs without an account
 
-Open the [free three-notice RFQ JSON excerpt](../samples/buying-intent-2026-10-22.json). Use GitHub's **Raw / Download raw file** control if you want the JSON file. No Apify account, email signup or Actor execution is needed.
+Open the [free four-notice Hokkaido snow RFQ JSON sample](../samples/buying-intent-2026-11-28.json). Use GitHub's **Raw / Download raw file** control to save the JSON. No account or Actor execution is needed.
 
-The excerpt was checked on **22 October 2026 JST** and contains selected fields from a local source check, not a customer run. All three response dates were in the future on that date. The dates were also cross-checked against the public official notices. The records' status is a snapshot at retrieval; later deadlines, cancellation or corrections may change the opportunity. Follow each official source link before acting.
+The sample contains selected fields from a local check of the official government procurement API on **28 November 2026 at 07:28:39 JST**. The four quotation deadlines were in the future at retrieval and were checked against the issuing offices' notices. The [Hokkaido snow-removal guide](hokkaido-snow-removal-rfq.md#inspect-four-hokkaido-snow-rfqs) gives each exact closing time, the subject and the official PDF.
 
-| Check | What the first dated example shows | How to use it |
+| Check | Nakashibetsu example | How to use it |
 | --- | --- | --- |
-| Buyer | Forestry Agency Hokkaido office (`林野庁北海道森林管理局`) | Identify the official issuer, not a private-company prospect |
-| Subject | `令和8年度網走西部森林管理署西紋別支署宿舎浴室修繕業務` — staff-housing bathroom repairs | Read the Japanese subject and original requirements to assess fit |
-| Stage | `request_for_quotation` | A quotation request, not an awarded contract |
-| Response date | `2026-11-06` in the source evidence | Check the original notice for exact closing time and submission procedure, not just the date |
-| Provenance | Official Forestry Agency URL, PDL1.0 and processing attribution | Keep these fields with any exported or shared excerpt |
+| Buyer | Forestry Agency Hokkaido office (`林野庁北海道森林管理局`), with the notice issued by Konsen East Forestry Office | Identify the procuring public office and confirm the work location in the notice. |
+| Subject | `令和8年度中標津地区森林事務所構内除雪用建設機械賃貸借単価契約` | Check the requested snow-clearing equipment and site requirements. |
+| Stage | `request_for_quotation` | Review whether your team can submit a quote. |
+| Response date | `2026-12-10` in JSON, with a 17:00 JST cutoff in the [official PDF](https://www.rinya.maff.go.jp/hokkaido/apply/publicsale/konsentoubu/attach/pdf/261125-1.pdf) | Confirm the closing time and submission procedure at source. |
+| Provenance | Official Forestry Agency URL, PDL-1.0, processing attribution and retrieval timestamp | Keep these fields with any exported or shared excerpt. |
 
-Other generic subjects remain category `other`; the feed does not invent the equipment list or translate detailed specifications. The `confidence` field is extraction-rule evidence, not purchase or win probability.
+Snow-equipment subjects in this sample have category `other`. Their Japanese titles carry the relevant keywords. The `confidence` field describes evidence used by the extraction rules. Each `open` value reflects retrieval. Check the official source before acting.
 
-The [13 October excerpt](../samples/buying-intent-2026-10-13.json) is retained as an **archive**: its three response dates were 20–21 October and have passed. Do not treat its original `open` snapshot labels as current availability. No historical record is rewritten to look new.
+The [22 October excerpt](../samples/buying-intent-2026-10-22.json) and [13 October excerpt](../samples/buying-intent-2026-10-13.json) are **archives**. All response dates have passed. The original status values record the state at retrieval.
 
 ## Why manual monitoring is awkward
 
@@ -38,7 +38,7 @@ These workflows are for teams able to deliver the relevant services in Japan. Th
 
 **Who:** a local maintenance contractor's estimating coordinator, or a procurement researcher supporting that team.
 
-**Job:** find a relevant quotation request, open the original specification and decide whether to allocate time to a quote. The sample is the West Monbetsu staff-housing bathroom repair RFQ, with response date **6 November 2026**, as checked on 22 October.
+**Job:** find a relevant quotation request, open the original specification and decide whether to allocate time to a quote. The 22 October archive includes the West Monbetsu staff-housing bathroom repair RFQ, whose **6 November 2026** deadline has passed.
 
 Use the [bathroom-repair preview input](../samples/inputs/procurement-facilities-preview.json). It selects Forestry notices in `北海道` and the literal keyword `浴室修繕`. It matched one qualifying notice in the dated local check. After running, open its `sourceUrl`, verify the work scope, eligibility, deadline time and submission method, then record your own review decision in a spreadsheet or CRM. The Actor does not prepare or submit a quotation.
 
@@ -46,7 +46,7 @@ Use the [bathroom-repair preview input](../samples/inputs/procurement-facilities
 
 **Who:** a vehicle inspection/maintenance provider with an appropriate Japanese service operation.
 
-**Job:** identify an official-vehicle inspection RFQ before reviewing the service locations and specification. The sample is the Hidaka North official-vehicle inspection notice, with response date **9 November 2026**, as checked on 22 October.
+**Job:** identify an official-vehicle inspection RFQ before reviewing the service locations and specification. The 22 October archive includes the Hidaka North official-vehicle inspection RFQ, whose **9 November 2026** deadline has passed.
 
 Use the [vehicle-service preview input](../samples/inputs/procurement-vehicle-preview.json), which filters `北海道` plus `自動車点検`. It matched one notice in the dated local check. Route the source link, Japanese subject and response date to a human reviewer. Check the original's lots and vehicle/service requirements; an issuer's prefecture is not a guaranteed delivery location or proof of your service capability.
 
@@ -54,15 +54,15 @@ Use the [vehicle-service preview input](../samples/inputs/procurement-vehicle-pr
 
 **Who:** an equipment-rental or snow-clearing operator already able to serve the source locations.
 
-**Job:** shortlist rental requests, then inspect the official lots, equipment requirements and quantities. The sample is the Rumoi South snow-clearing equipment rental notice, with response date **6 November 2026**, as checked on 22 October.
+**Job:** shortlist rental requests, then inspect the official lots, equipment requirements and quantities. The [28 November snow sample](../samples/buying-intent-2026-11-28.json) includes a three-lot equipment-rental notice from the East Daisetsu Branch. Its published deadline was **1 December 2026 at 17:00 JST**.
 
-Use the [snow-equipment preview input](../samples/inputs/procurement-snow-preview.json), which matches `除排雪` **or** `除雪` in `北海道`. It matched three notices in the dated local check; the free excerpt includes one of them. One notice can bundle several lots: the Dataset charges/counts notices, not individual machines or lots. Do not infer a confirmed rental or awarded contract from an RFQ.
+Use the [snow-equipment preview input](../samples/inputs/procurement-snow-preview.json), which matches `除排雪` **or** `除雪` in `北海道`. The preset matched four open notices in the 28 November local check. The 22 October check matched three snow notices, one of which appears in the October archive. One notice can bundle several lots: the Dataset charges/counts notices, not individual machines or lots. Do not infer a confirmed rental or awarded contract from an RFQ.
 
 ### Load a preset without changing the first-run defaults
 
 Download one input JSON above, open the Actor's Input page, switch to **JSON**, and paste the file. The presets all use a maximum of ten results and `onlyChanges: false`; they do not change your existing saved Tasks or create a schedule. Each new preview is billable. For a quick unfiltered look instead, leave the normal ten-result form unchanged.
 
-The sample's later-deadline notices need not appear in the **first ten** unfiltered results. Use the matching preset to focus the feed. Preset match counts above describe only the 22 October source check; future runs can have fewer or no results. Do not raise the minimum evidence score merely because a useful literal subject has category `other`.
+Later-deadline notices can fall outside the **first ten** unfiltered results. Use the matching preset to focus the feed. The preset counts above record the stated check dates. Future runs can have fewer or no results. Do not raise the minimum evidence score merely because a useful literal subject has category `other`.
 
 If the preview fits, switch `onlyChanges` to `true`, choose a stable monitor name and keep the same filters for recurring monitoring. Your own review sheet can track reviewer, next action and bid/no-bid status; those are **your workflow fields**, not extra fields supplied by this Actor. No message, buyer contact or quotation is sent automatically.
 

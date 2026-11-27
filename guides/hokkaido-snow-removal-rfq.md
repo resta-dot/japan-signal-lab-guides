@@ -2,7 +2,7 @@
 
 For snow-clearing contractors and equipment-rental teams able to serve Japanese sites, a useful procurement feed answers three questions: what service is requested, when is the quotation due, and where are the official requirements? A request for quotation (RFQ) is a request for prices, not an awarded contract.
 
-The [Japan Public Procurement Signals Actor](https://apify.com/japan_signal_lab/japan-buying-intent-signals) can filter selected Forestry Agency notices for Hokkaido snow removal and snow-clearing equipment rental. Start with the [free dated output sample](../samples/buying-intent-2026-10-22.json) and [copyable snow-workflow input](../samples/inputs/procurement-snow-preview.json). No account or Actor execution is needed to inspect those files.
+The [Japan Public Procurement Signals Actor](https://apify.com/japan_signal_lab/japan-buying-intent-signals) can filter selected Forestry Agency notices for Hokkaido snow removal and snow-clearing equipment rental. Start with the [free 28 November RFQ JSON sample](../samples/buying-intent-2026-11-28.json) and [copyable snow-workflow input](../samples/inputs/procurement-snow-preview.json). No account or Actor execution is needed to inspect those files.
 
 ## Decide whether the source fits your business
 
@@ -10,18 +10,27 @@ This workflow covers selected Forestry Agency quotations discovered through the 
 
 The Japanese keyword `除雪` refers to snow clearing; `除排雪` also covers removing or hauling snow. These are literal title/subject filters, not translations of detailed specifications. A generic category such as `other` does not mean that a matching snow-service subject is irrelevant.
 
-## Inspect a real notice before running anything
+## Inspect four Hokkaido snow RFQs
 
-The dated excerpt includes a Rumoi South Forestry Office equipment-rental RFQ, `令和8年度留萌南部森林管理署構内除排雪機械賃貸借単価契約(第1号~第3号)`. It was checked on **22 October 2026 JST**, with response date **6 November 2026**. That is a snapshot, not confirmation that the notice is still open when you read this page.
+The [free RFQ JSON sample](../samples/buying-intent-2026-11-28.json) contains four Hokkaido Forestry Agency notices that the snow preset matched in a local check on **28 November 2026 at 07:28:39 JST** (`2026-11-27T22:28:39.485Z`). Each had a future quotation deadline at retrieval. The JSON records the date, and section 4 of each official notice provides the submission hours and instructions.
 
-| Field | What to review |
+| Issuing office | Quotation requested | Published (JST) | Quote deadline (JST) | Official notice |
+| --- | --- | --- | --- | --- |
+| Hidaka North Forestry Office | Snow clearing and hauling at and around the forestry office premises | 2026-11-12 | **2026-11-30 17:00** | [Official PDF](https://www.rinya.maff.go.jp/hokkaido/apply/publicsale/hidakahokubu/attach/pdf/261112_1-1.pdf) |
+| East Daisetsu Branch, Tokachi West Forestry Office | Snow-clearing equipment rental for office premises, lots 1–3 | 2026-11-13 | **2026-12-01 17:00** | [Official PDF](https://www.rinya.maff.go.jp/hokkaido/apply/publicsale/higasidaisetu/attach/pdf/261113-1.pdf) |
+| Rumoi North Forestry Office | Equipment rental for forest-road snow clearing in the Teshio and Enbetsu districts | 2026-11-16 | **2026-12-07 17:00** | [Official PDF](https://www.rinya.maff.go.jp/hokkaido/apply/publicsale/rumoihokubu/attach/pdf/261116-1.pdf) |
+| Konsen East Forestry Office | Snow-clearing equipment rental at the Nakashibetsu district forest office premises | 2026-11-25 | **2026-12-10 17:00** | [Official PDF](https://www.rinya.maff.go.jp/hokkaido/apply/publicsale/konsentoubu/attach/pdf/261125-1.pdf) |
+
+| JSON field | What to review |
 | --- | --- |
-| `expectedPurchase` and `sourceTitle` | The Japanese service/subject; inspect the original specification for machines, hours and quantities |
-| `deadline` and `deadlineEvidence` | The response date, not the work-completion date; check the exact closing time at source |
-| `sourceUrl` | The [official notice](https://www.rinya.maff.go.jp/hokkaido/apply/publicsale/rumoinanbu/attach/pdf/261021-1.pdf), including eligibility and submission instructions |
-| `license`, `attribution`, `retrievedAt` | Source rights, processing disclosure and the age of the excerpt; retain them with an export |
+| `expectedPurchase` and `sourceTitle` | The Japanese subject. Open the notice and specifications to confirm equipment, lots and requirements. |
+| `deadline` and `deadlineEvidence` | The quote submission date and supporting text. Check the official notice for the closing time and how to submit. |
+| `sourceUrl` | The issuing office's public notice, including eligibility and submission instructions. |
+| `license`, `attribution` and `retrievedAt` | PDL-1.0, the processing attribution and the UTC retrieval timestamp. Keep these with an export. |
 
-This notice bundles several lots. One Dataset record is one notice/version, not one machine or lot. The English explanation here does not replace the Japanese specification. If the dated example has closed, it remains useful for inspecting the format; do not treat its original `open` label as live availability.
+The East Daisetsu notice covers three lots in a single Dataset record. Use the Japanese notice and specifications to check each lot. The four `open` values describe the snapshot at retrieval. Check the official source for the current deadline and any corrections or cancellation before preparing a quote.
+
+The [22 October RFQ sample](../samples/buying-intent-2026-10-22.json) is a historical snapshot. Its Rumoi South snow-equipment example closed on **6 November 2026**, and all three archived quotations are past their published deadlines.
 
 ## Try a focused live preview
 
