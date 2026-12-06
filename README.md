@@ -6,7 +6,7 @@ Practical guides and small, dated samples for teams working with Japanese compan
 
 | Your job | Start here | Inspect without running an Actor |
 | --- | --- | --- |
-| Keep an existing Japanese supplier or CRM list up to date | [Monitor Japanese suppliers for closures and address changes](guides/monitor-japanese-suppliers.md) · [日本語で始める](guides/monitor-japanese-suppliers-ja.md) | [Company-by-company check CSV](samples/supplier-check-2026-09-20.csv) and [coverage JSON](samples/supplier-check-2026-09-20.json) |
+| Keep an existing Japanese supplier or CRM list up to date | [Monitor Japanese suppliers for closures and address changes](guides/monitor-japanese-suppliers.md) · [日本語で始める](guides/monitor-japanese-suppliers-ja.md) | [Free Japanese Excel review log](https://github.com/resta-dot/japan-signal-lab-guides/releases/tag/supplier-review-kit-2026-12-06) · [Example results CSV](samples/supplier-check-2026-09-20.csv) · [Coverage JSON](samples/supplier-check-2026-09-20.json) |
 | Research potential Japanese alcohol wholesale or ecommerce partners | [Find alcohol wholesalers and ecommerce operators in Japan](guides/find-japan-alcohol-partners.md) | [Three-record partner-research CSV](samples/liquor-partner-research-2026-09-20.csv) |
 | Check selected Japanese public-sector RFQs and RFIs for your services | [Three practical procurement workflows](guides/find-japan-rfi-rfq-opportunities.md#three-practical-workflows-with-copyable-inputs) | [Four-notice Hokkaido snow RFQ JSON sample](samples/buying-intent-2026-11-28.json) |
 
