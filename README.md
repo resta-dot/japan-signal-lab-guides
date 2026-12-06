@@ -6,7 +6,7 @@ Practical guides and small, dated samples for teams working with Japanese compan
 
 | Your job | Start here | Inspect without running an Actor |
 | --- | --- | --- |
-| Keep an existing Japanese supplier or CRM list up to date | [Monitor Japanese suppliers for closures and address changes](guides/monitor-japanese-suppliers.md) | [Company-by-company check CSV](samples/supplier-check-2026-09-20.csv) and [coverage JSON](samples/supplier-check-2026-09-20.json) |
+| Keep an existing Japanese supplier or CRM list up to date | [Monitor Japanese suppliers for closures and address changes](guides/monitor-japanese-suppliers.md) · [日本語で始める](guides/monitor-japanese-suppliers-ja.md) | [Company-by-company check CSV](samples/supplier-check-2026-09-20.csv) and [coverage JSON](samples/supplier-check-2026-09-20.json) |
 | Research potential Japanese alcohol wholesale or ecommerce partners | [Find alcohol wholesalers and ecommerce operators in Japan](guides/find-japan-alcohol-partners.md) | [Three-record partner-research CSV](samples/liquor-partner-research-2026-09-20.csv) |
 | Check selected Japanese public-sector RFQs and RFIs for your services | [Three practical procurement workflows](guides/find-japan-rfi-rfq-opportunities.md#three-practical-workflows-with-copyable-inputs) | [Four-notice Hokkaido snow RFQ JSON sample](samples/buying-intent-2026-11-28.json) |
 
@@ -33,7 +33,7 @@ The [procurement live preview](https://console.apify.com/actors/e5ioYzQlqwUbTBxL
 
 ## 日本語での用途
 
-- **取引先台帳の更新確認**：既存の法人番号一覧と国税庁の日次差分を照合し、変更が見つかった企業・確認範囲が不足した企業を区別します。「変更なし」は現在の法的状態や健全性の保証ではありません。
+- **[取引先台帳の更新確認](guides/monitor-japanese-suppliers-ja.md)**：ExcelやCSVの法人番号で、国税庁の日次差分を照合します。直近30日を確認する手順、監査用CSVの見方、定期実行の費用を掲載しています。
 - **酒類事業者の提携候補調査**：卸売・輸出入・通信販売の免許区分と変更内容を出典付きで確認します。新設企業一覧、購入意欲や提携希望の確認済みリストではありません。
 - **公的調達案件の確認**：対象を林野庁の見積募集・大阪市のRFIに限定し、発注主体・調達対象・回答期限・公式出典を確認します。全国入札一覧や購入確定・受注保証ではありません。
 

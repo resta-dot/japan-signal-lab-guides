@@ -1,5 +1,7 @@
 # How to monitor Japanese suppliers for company closures and address changes
 
+[日本語ガイド](monitor-japanese-suppliers-ja.md)
+
 If you maintain a list of Japanese suppliers in a CRM, ERP or procurement system, the useful question is: **which records should we review, and what did we actually check?** A company-name search alone does not answer that question for an existing portfolio.
 
 This workflow uses the National Tax Agency's corporate-number daily difference files and an exact list of 13-digit corporate numbers. It is designed for supplier monitoring, KYB record maintenance and CRM company updates. It does not calculate Japanese supplier risk scores or replace a legal company-status check.
@@ -21,11 +23,14 @@ The second input is a **format-only test string**, not a source-verified company
 
 ## Run the same workflow on your own supplier list
 
+Already have corporate numbers? [Open the Actor input](https://console.apify.com/actors/0NQVu328uYLMIEeJ3/input) and start with your own list. You can skip the live demo and preview the report using the free historical CSV above.
+
 1. Export the verified corporate-number column from the system that already holds your supplier list. Import identifiers as **Text** to avoid spreadsheet conversion or scientific notation. Omit the heading and company names; do not reuse the format-only test string as a supplier.
-2. Open the [live one-event demo](https://console.apify.com/actors/0NQVu328uYLMIEeJ3/input), keep **LATEST_NTA_SAMPLE**, a one-day window and an empty end date. The Actor selects one actual event from the newest retained NTA file; this is a demonstration, **not** a check of a supplier you chose. Expected PPE is **$0.0152 per run**, not $0. The rolling demo replaced the fixed 2026-08-25 example after that file expired from the NTA download index; Owner QA was verified on 2026-10-28.
-3. For your own review, replace the entire sample text with your verified corporate-number list, open **Customize** and choose a 30-day initial check with the end date empty. API users can continue using the existing `companyNumbers` array; do not accidentally keep an old demo number in the advanced list. If your saved form is older, **Restore example input** loads the current demo before you customize it.
-4. Inspect the **Dataset** for matching changes. Each event keeps its official process code, history sequence, effective date and source identity.
-5. Export the **Company-by-company check report (CSV)** and retain its companion JSON. The CSV tells you which numbers produced events and which could not be fully checked. The JSON gives file coverage and dates with no available publication.
+2. Replace the entire sample text with your verified corporate-number list, open **Customize for your own list** and choose a 30-day initial check with the end date empty. If a saved form is old, **Restore example input** loads the current form before you customize it. Leave the advanced list empty when pasting numbers, or use the existing `companyNumbers` array on its own through the API.
+3. Inspect the **Dataset** for matching changes. Each event keeps its official process code, history sequence, effective date and source identity.
+4. Export the **Company-by-company check report (CSV)** and retain its companion JSON. The CSV tells you which numbers produced events and which could not be fully checked. The JSON gives file coverage and dates with no available publication.
+
+No watchlist yet? The optional [live one-event demo](https://console.apify.com/actors/0NQVu328uYLMIEeJ3/input) uses **LATEST_NTA_SAMPLE**, a one-day window and an empty end date. It selects one real event from the newest retained NTA file. Expected PPE is **$0.0152** at the standard one-start-event charge.
 
 ## Use the result in your CRM or supplier-review process
 
@@ -37,9 +42,9 @@ A run may return an event and still be `PARTIAL`: a remaining balance smaller th
 
 ## Repeat only when the workflow is useful
 
-After reviewing the first result, choose one day for a regular check or seven days for catch-up. An unchanged supplier list can legitimately produce no new events. Compare official identities and source dates before treating repeated exports as new work.
+After reviewing the first result, choose one day for a regular check or seven days for catch-up. Save the one-day settings as an [Apify task](https://docs.apify.com/actors/running/tasks) if you want to reuse them. A regular check can return zero events. Check the report's published and inspected dates before treating repeated exports as new work, especially after a weekend or holiday.
 
-At the published PPE prices, checking 100 companies and emitting five events costs **$0.075**: $0.005 per run + 100 × $0.00020 + 5 × $0.01. The coverage report adds no monitoring or event charges. Check the [current pricing page](https://apify.com/japan_signal_lab/japan-signal-lab/pricing) and available account credit before running.
+At the published PPE prices, checking 100 companies costs **$0.025 with no matching events** or **$0.075 with five matching events** at one $0.005 Actor start event. The initial 30-day window charges each processed number once per run. The coverage report adds no monitoring or event charges. Check the [current pricing page](https://apify.com/japan_signal_lab/japan-signal-lab/pricing) and available account credit before running.
 
 Repeated demos also use PPE pricing again. Available Apify credit may cover a run, but it is not an unlimited free trial. Inspecting this static CSV or reopening a saved result does not start another run.
 
