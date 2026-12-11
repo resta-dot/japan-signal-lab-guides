@@ -47,6 +47,8 @@ A run may return an event and still be `PARTIAL`: a remaining balance smaller th
 
 After reviewing the first result, choose one day for a regular check or seven days for catch-up. Save the one-day settings as an [Apify task](https://docs.apify.com/actors/running/tasks) if you want to reuse them. A regular check can return zero events. Check the report's published and inspected dates before treating repeated exports as new work, especially after a weekend or holiday.
 
+Teams using n8n can [import the supplier review workflow](supplier-review-n8n.md). It prepares a list of changes and incomplete checks from a saved report. Try it on the archived example before using your own run.
+
 At the published PPE prices, checking 100 companies costs **$0.025 with no matching events** or **$0.075 with five matching events** at one $0.005 Actor start event. The initial 30-day window charges each processed number once per run. The coverage report adds no monitoring or event charges. Check the [current pricing page](https://apify.com/japan_signal_lab/japan-signal-lab/pricing) and available account credit before running.
 
 Repeated demos also use PPE pricing again. Available Apify credit may cover a run, but it is not an unlimited free trial. Inspecting this static CSV or reopening a saved result does not start another run.

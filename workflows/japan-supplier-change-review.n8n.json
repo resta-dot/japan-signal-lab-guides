@@ -1,0 +1,82 @@
+{
+  "name": "Review Japanese supplier registry changes",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "d4354219-e971-48af-8958-a06959c8cc2e",
+      "name": "Start manual review",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/resta-dot/japan-signal-lab-guides/b2a862c10ac356676f8f25075c4bfd71dbfa5914/samples/supplier-check-2026-09-20.json",
+        "options": {
+          "timeout": 15000,
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "b66b3a18-2eee-4d55-8827-989ab6ed4aad",
+      "name": "Read saved supplier report",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const report = $input.first().json;\nconst validResults = new Set([\n  'MATCHES_EMITTED',\n  'NO_MATCHES_IN_SELECTED_FILES',\n  'UNCONFIRMED',\n  'NOT_MONITORED',\n]);\n\nif (report.reportVersion !== 1 || !Array.isArray(report.rows) || report.rows.length === 0) {\n  throw new Error('Expected a nonempty COVERAGE-REPORT JSON from Japan Supplier & KYB Change Monitor.');\n}\n\nconst reportHasCoverageGap =\n  report.sourceCoverage !== 'ALL_SELECTED_FILES_INSPECTED' ||\n  Boolean(report.sourceError) ||\n  Boolean(report.budgetStop?.monitorChargeLimitReached) ||\n  Boolean(report.budgetStop?.changeChargeLimitReached);\nconst reviewQueue = [];\nconst recheckQueue = [];\nlet checkedWithoutMatch = 0;\n\nfor (const row of report.rows) {\n  if (typeof row.companyNumber !== 'string' || !/^\\d{13}$/.test(row.companyNumber) || !validResults.has(row.result)) {\n    throw new Error('Unrecognized company identifier or result in COVERAGE-REPORT.');\n  }\n\n  const evidence = {\n    companyNumber: row.companyNumber,\n    result: row.result,\n    sourceCoverage: row.sourceCoverage,\n    sourceFileNumbers: row.inspectedFileNos,\n    sourcePageUrl: row.sourcePageUrl,\n    nextAction: row.nextAction,\n  };\n  const incomplete = reportHasCoverageGap || row.sourceCoverage !== 'ALL_SELECTED_FILES_INSPECTED';\n  if (row.result === 'MATCHES_EMITTED') {\n    reviewQueue.push({ ...evidence, emittedEvents: row.emittedEvents, alsoCheckCoverage: incomplete });\n  } else if (row.result === 'NO_MATCHES_IN_SELECTED_FILES' && !incomplete) {\n    checkedWithoutMatch++;\n  } else {\n    recheckQueue.push({\n      ...evidence,\n      nextAction: 'Check source coverage and any cost limit before closing this review.',\n    });\n  }\n}\n\nreturn [{\n  json: {\n    reportGeneratedAt: report.generatedAt,\n    checkedWindowStart: report.lookback?.windowStartDate,\n    checkedWindowEnd: report.lookback?.resolvedEndDate,\n    sourceCoverage: report.sourceCoverage,\n    reportHasCoverageGap,\n    datesWithoutPublication: report.lookback?.unavailableDates ?? [],\n    reviewQueue,\n    recheckQueue,\n    checkedWithoutMatch,\n  },\n}];"
+      },
+      "id": "f08f651a-3e33-4e75-b076-dc5ad44cbe1c",
+      "name": "Separate changes and incomplete checks",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        540,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Start manual review": {
+      "main": [
+        [
+          {
+            "node": "Read saved supplier report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read saved supplier report": {
+      "main": [
+        [
+          {
+            "node": "Separate changes and incomplete checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": false
+  },
+  "pinData": {}
+}
