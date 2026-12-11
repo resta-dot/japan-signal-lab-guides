@@ -28,3 +28,26 @@ body:
       label: What is missing or unclear in the public sample?
     validations:
       required: true
+  - type: dropdown
+    id: discovery
+    attributes:
+      label: Where did you first find this workflow? (optional)
+      options:
+        - Official n8n template library
+        - FlowKit
+        - r/procurement vendor thread
+        - A software directory
+        - Apify Store
+        - GitHub
+        - Web search
+        - Other or unsure
+  - type: dropdown
+    id: review-cadence
+    attributes:
+      label: How often do you review this information? (optional)
+      options:
+        - Most workdays
+        - Weekly
+        - Monthly
+        - Occasionally or as needed
+        - Exploring the workflow
