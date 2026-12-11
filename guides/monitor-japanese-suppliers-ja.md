@@ -6,13 +6,14 @@
 
 - **確認結果を記録する**。法人番号、公表日、差分ファイル番号、対応状況を記録できる[無料のExcel台帳](https://github.com/resta-dot/japan-signal-lab-guides/releases/tag/supplier-review-kit-2026-12-06)をダウンロードできます。
 - **出力を先に確認する**。 [監査用CSVのサンプル](../samples/supplier-check-2026-09-20.csv)はアカウントや実行なしで閲覧できます。2026年8月25日公表ファイルを使った過去の確認例です。
-- **自社の取引先を調べる**。 [Apifyの入力画面](https://console.apify.com/actors/0NQVu328uYLMIEeJ3/input)で、下の設定を使って直近30日分を確認します。Actorの実行には掲載料金が適用されます。
+- **自社の取引先をまず10社だけ調べる**。[最初の実行手順](#excelの法人番号でまず10社を確認する)で直近30日分を確認します。1 GBでの実行料の目安は**変更0件で$0.007、変更3件で$0.037**です。
+- **法人番号の用意がまだなら**、[入力済みの1件デモ](https://apify.com/japan_signal_lab/japan-signal-lab/examples/check-japanese-supplier-changes-one-company-demo)で見本を確認できます。掲載ページの閲覧は無料で、実行料の目安は**$0.0152**です。
 
-## Excelの法人番号で直近30日を確認する
+## Excelの法人番号でまず10社を確認する
 
-1. 検証済みの法人番号をExcelやCSVからコピーします。列の見出しと社名は除き、法人番号は文字列として扱います。照合は13桁の法人番号で行います。
-2. [Apifyの入力画面](https://console.apify.com/actors/0NQVu328uYLMIEeJ3/input)で、見本の `LATEST_NTA_SAMPLE` を消して、法人番号の列を貼り付けます。番号を貼り付ける場合は既存API用の詳細リストを空にします。
-3. **Customize for your own list** で **30日**を選び、終了日は空欄のままにします。料金・利用可能なクレジット・実行上限を確認してから **Start** を選びます。
+1. [Apifyの商品ページ](https://apify.com/japan_signal_lab/japan-signal-lab?utm_source=github&utm_medium=guide_ja&utm_campaign=supplier_first_check_20261212)で **Use Actor** または **Try for free** を選びます。開発画面が表示された場合は **Source → Input** で入力フォームを開きます。
+2. ExcelやCSVから確認済みの13桁の法人番号を10社分コピーします。番号は文字列として扱い、見出しや社名は含めません。見本の `LATEST_NTA_SAMPLE` を置き換え、既存API用の詳細リストは空欄にします。
+3. **Customize for your own list** で **30日**を選び、終了日は空欄のままにします。**Run options → Maximum cost per run** を確認してから **Start** を選びます。10社で試す場合の上限設定例は **$0.05** です。上限により一部のファイルが未確認になる場合は、CSVとJSONの取得状況を確認します。 [Apifyの上限設定](https://docs.apify.com/actors/store#pay-per-event)
 4. **Dataset** で変更内容と公式出典を確認し、**Company-by-company check report (CSV)** を取引先台帳の法人番号列と突き合わせます。対象ファイルと取得状況の記録には、併せてJSONレポートを保存します。
 
 | CSVの表示 | 台帳での扱い |

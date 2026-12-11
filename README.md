@@ -22,7 +22,7 @@ Japan Signal Lab publishes these guides and operates the linked **paid** Actors.
 
 ## Try the output without preparing your own input
 
-- [Supplier live one-event demo — expected PPE $0.0152](https://console.apify.com/actors/0NQVu328uYLMIEeJ3/input): keep **LATEST_NTA_SAMPLE**, the one-day window and an empty end date. The Actor selects one real event from the newest retained NTA file; it is not a check of a company you monitor. For your own list, replace the sample text with your verified corporate numbers and choose the audit period.
+- [Supplier live one-event example](https://apify.com/japan_signal_lab/japan-signal-lab/examples/check-japanese-supplier-changes-one-company-demo). The Actor selects one event from the newest retained NTA file. Expected run cost is **$0.0152**. To try your own list, [start with 10 suppliers](guides/monitor-japanese-suppliers.md#run-a-first-check-with-10-of-your-own-suppliers).
 - [Liquor historical demo — ten records, expected PPE $0.12](https://console.apify.com/actors/oADiu8kyT9Zo1PP7X/input): keep **Hokkaido / 10 results** and click **Start**. For current research, open **Customize** and clear the July 2026 month.
 
 The Supplier rolling demo replaces the expired fixed-date example; its latest Owner QA was verified on 2026-10-28. The Liquor demo is historical and its source was rechecked on 2026-10-10. Neither is a live company-status certificate or buyer list. If you previously used an Actor, **Restore example input** replaces your saved form with the current schema example; existing API calls and saved tasks are not migrated.

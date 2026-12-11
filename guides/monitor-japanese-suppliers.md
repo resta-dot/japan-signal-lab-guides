@@ -6,6 +6,9 @@ If you maintain a list of Japanese suppliers in a CRM, ERP or procurement system
 
 This workflow uses the National Tax Agency's corporate-number daily difference files and an exact list of 13-digit corporate numbers. It is designed for supplier monitoring, KYB record maintenance and CRM company updates. It does not calculate Japanese supplier risk scores or replace a legal company-status check.
 
+- **Have a supplier list?** [Check 10 of your own suppliers](#run-a-first-check-with-10-of-your-own-suppliers) and export a report for the whole list. At 1 GB, the estimated run charge is **$0.007 with no matches** or **$0.037 with three matches**.
+- **Want to see the result first?** [Open the free sample CSV](../samples/supplier-check-2026-09-20.csv) or view the [live one-event example](https://apify.com/japan_signal_lab/japan-signal-lab/examples/check-japanese-supplier-changes-one-company-demo). The live run costs an estimated **$0.0152**.
+
 ## Inspect the finished check record first
 
 [Download the historical check CSV](../samples/supplier-check-2026-09-20.csv) or [inspect the full coverage JSON](../samples/supplier-check-2026-09-20.json). On GitHub, use **Raw / Download raw file** to save the CSV.
@@ -21,16 +24,16 @@ The first record is the historical NTA entry for 旭化成パックス株式会�
 
 The second input is a **format-only test string**, not a source-verified company identifier. It illustrates why “no matching event” cannot establish that an input identifies a real company. The Actor validates the 13-digit input format; it does not verify issuance, the corporate-number check digit or present legal status. Use your own verified identifiers for a real review.
 
-## Run the same workflow on your own supplier list
+## Run a first check with 10 of your own suppliers
 
-Already have corporate numbers? [Open the Actor input](https://console.apify.com/actors/0NQVu328uYLMIEeJ3/input) and start with your own list. You can skip the live demo and preview the report using the free historical CSV above.
+Open the [Actor on Apify](https://apify.com/japan_signal_lab/japan-signal-lab?utm_source=github&utm_medium=guide&utm_campaign=supplier_first_check_20261212), select **Use Actor** or **Try for free**, and sign in when prompted. If Apify shows the development view, select **Source → Input** to reach the editable form.
 
-1. Export the verified corporate-number column from the system that already holds your supplier list. Import identifiers as **Text** to avoid spreadsheet conversion or scientific notation. Omit the heading and company names; do not reuse the format-only test string as a supplier.
+1. Copy 10 verified corporate numbers from your supplier list. Keep the numbers as **Text** in Excel and copy the numbers only, one per line.
 2. Replace the entire sample text with your verified corporate-number list, open **Customize for your own list** and choose a 30-day initial check with the end date empty. If a saved form is old, **Restore example input** loads the current form before you customize it. Leave the advanced list empty when pasting numbers, or use the existing `companyNumbers` array on its own through the API.
-3. Inspect the **Dataset** for matching changes. Each event keeps its official process code, history sequence, effective date and source identity.
+3. Under **Run options**, review **Maximum cost per run** before selecting **Start**. For a trial of 10 suppliers, **$0.05** is an example spending limit. The limit may stop a run before it finishes checking every file. See [Apify's run charge limit](https://docs.apify.com/actors/store#pay-per-event).
 4. Export the **Company-by-company check report (CSV)** and retain its companion JSON. The CSV tells you which numbers produced events and which could not be fully checked. The JSON gives file coverage and dates with no available publication.
 
-No watchlist yet? The optional [live one-event demo](https://console.apify.com/actors/0NQVu328uYLMIEeJ3/input) uses **LATEST_NTA_SAMPLE**, a one-day window and an empty end date. It selects one real event from the newest retained NTA file. Expected PPE is **$0.0152** at the standard one-start-event charge.
+The [live one-event example](https://apify.com/japan_signal_lab/japan-signal-lab/examples/check-japanese-supplier-changes-one-company-demo) has an example input ready. It selects one company automatically from the newest retained NTA file.
 
 ## Use the result in your CRM or supplier-review process
 
